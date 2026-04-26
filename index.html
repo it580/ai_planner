@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherStudy | AI Study Planner</title>
+    <meta name="description" content="Optimize your learning with AetherStudy - the AI-powered study planner for modern students.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <span>AetherStudy</span>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard" id="btn-dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-tab="planner" id="btn-planner">
+                    <i data-lucide="calendar"></i>
+                    <span>AI Planner</span>
+                </button>
+                <button class="nav-item" data-tab="focus" id="btn-focus">
+                    <i data-lucide="timer"></i>
+                    <span>Focus Mode</span>
+                </button>
+                <button class="nav-item" data-tab="resources" id="btn-resources">
+                    <i data-lucide="book-open"></i>
+                    <span>Resources</span>
+                </button>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">JS</div>
+                <div class="user-info">
+                    <p class="user-name">Julian Smith</p>
+                    <p class="user-status">Pro Student</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search tasks, notes...">
+                </div>
+                <div class="actions">
+                    <button class="icon-btn"><i data-lucide="bell"></i></button>
+                    <button class="btn-primary" id="btn-quick-plan">Quick Plan</button>
+                </div>
+            </header>
+
+            <div id="dashboard-view" class="view active">
+                <div class="welcome-section">
+                    <h1>Welcome back, Julian! 🚀</h1>
+                    <p>You have 3 subjects to focus on today. Your AI plan is ready.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <div class="stat-icon purple"><i data-lucide="clock"></i></div>
+                        <div class="stat-data">
+                            <h3>4.5h</h3>
+                            <p>Study Time Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-icon cyan"><i data-lucide="check-circle"></i></div>
+                        <div class="stat-data">
+                            <h3>12/15</h3>
+                            <p>Tasks Completed</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-icon orange"><i data-lucide="flame"></i></div>
+                        <div class="stat-data">
+                            <h3>7 Days</h3>
+                            <p>Study Streak</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <section class="schedule-section glass">
+                        <div class="section-header">
+                            <h2>Today's AI Schedule</h2>
+                            <button class="text-btn">View All</button>
+                        </div>
+                        <div class="schedule-list" id="dashboard-schedule">
+                            <!-- JS will populate this -->
+                        </div>
+                    </section>
+                    
+                    <section class="progress-section glass">
+                        <h2>Subject Mastery</h2>
+                        <div class="progress-list">
+                            <div class="progress-item">
+                                <div class="item-info">
+                                    <span>Quantum Physics</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="progress-bar"><div class="fill" style="width: 85%"></div></div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="item-info">
+                                    <span>Advanced Calculus</span>
+                                    <span>62%</span>
+                                </div>
+                                <div class="progress-bar"><div class="fill" style="width: 62%"></div></div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="item-info">
+                                    <span>Organic Chemistry</span>
+                                    <span>40%</span>
+                                </div>
+                                <div class="progress-bar"><div class="fill" style="width: 40%"></div></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <div id="planner-view" class="view">
+                <div class="planner-header">
+                    <h1>AI Study Planner</h1>
+                    <p>Tell us what you're studying, and we'll craft the perfect schedule.</p>
+                </div>
+                <div class="planner-container glass">
+                    <form id="ai-planner-form">
+                        <div class="form-group">
+                            <label>What are you studying?</label>
+                            <input type="text" id="subject-input" placeholder="e.g. Modern History, Data Structures" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Exam Date</label>
+                                <input type="date" id="date-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Target Grade</label>
+                                <select id="grade-input">
+                                    <option value="A">A+</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Current Knowledge Level</label>
+                            <div class="range-container">
+                                <input type="range" id="knowledge-input" min="0" max="100" value="30">
+                                <div class="range-labels">
+                                    <span>Beginner</span>
+                                    <span>Intermediate</span>
+                                    <span>Advanced</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary full-width" id="btn-generate">
+                            <i data-lucide="sparkles"></i>
+                            Generate My Plan
+                        </button>
+                    </form>
+                </div>
+                <div id="generated-plan-container" class="hidden">
+                    <h2 class="mt-2">Generated Plan</h2>
+                    <div id="generated-schedule-list"></div>
+                </div>
+            </div>
+
+            <div id="focus-view" class="view">
+                <div class="focus-container glass">
+                    <div class="timer-display">
+                        <svg class="timer-svg" viewBox="0 0 100 100">
+                            <circle class="timer-bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="timer-progress" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                        <div class="timer-content">
+                            <span id="timer-label">Focus</span>
+                            <span id="timer-clock">25:00</span>
+                        </div>
+                    </div>
+                    <div class="timer-controls">
+                        <button class="btn-secondary" id="btn-reset">Reset</button>
+                        <button class="btn-primary" id="btn-start-timer">Start Focus</button>
+                        <button class="btn-secondary" id="btn-break">Take Break</button>
+                    </div>
+                    <div class="ambient-sounds">
+                        <h3>Ambient Focus</h3>
+                        <div class="sound-grid">
+                            <button class="sound-item"><i data-lucide="cloud-rain"></i> Rain</button>
+                            <button class="sound-item"><i data-lucide="waves"></i> Ocean</button>
+                            <button class="sound-item"><i data-lucide="coffee"></i> Cafe</button>
+                            <button class="sound-item"><i data-lucide="wind"></i> Forest</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Generation Modal -->
+    <div id="ai-modal" class="modal hidden">
+        <div class="modal-content glass">
+            <div class="ai-loader">
+                <div class="sparkle"></div>
+                <div class="circle"></div>
+            </div>
+            <h2>Analyzing your curriculum...</h2>
+            <p>Our AI is crafting the optimal study path based on spaced repetition and active recall patterns.</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
